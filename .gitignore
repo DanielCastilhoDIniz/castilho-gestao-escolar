@@ -1,0 +1,4 @@
+
+# Backups com dados dos alunos
+Backup_*.json
+tests/fixtures/bulletins-*.json
