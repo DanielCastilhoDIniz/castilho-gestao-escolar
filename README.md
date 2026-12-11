@@ -1,5 +1,7 @@
 # Castilho Gestão Escolar
 
+> Para começar a desenvolver, consulte o [guia de desenvolvimento](docs/DESENVOLVIMENTO.md). Este README também contém registros históricos de versões: confirme o estado atual no código e nas entregas antes de assumir que uma descrição antiga continua válida.
+
 Painel privado, estático e editável, com quatro turmas de 2026: 9º ano do Ensino Fundamental (26 alunos/19 disciplinas), 1º ano do Ensino Médio (45/23), 2º ano do Ensino Médio (51/23) e 3º ano do Ensino Médio (38/22). Total: 160 matrículas nas listas atuais. O HTML portátil funciona offline. A evolução para cadastros acadêmicos completos, diário de aulas e áreas de trabalho está especificada em `docs/projeto/`; ainda não é implementação dessas funções.
 
 ## Organização

@@ -1,6 +1,6 @@
 # Documentação do Castilho Gestão Escolar
 
-Pacote de especificação v0.2 para evolução do projeto existente. Estado: especificação com entregas E1 e E2a implementadas. Diário, vínculos docentes, matrículas, banco e novas permissões continuam planejados.
+Pacote de especificação v0.2 para evolução do projeto existente. Os registros de entregas abaixo descrevem os incrementos E1, E2 e E3; verifique os limites e evidências de cada um. Banco e novas permissões continuam planejados. As partes históricas deste pacote podem divergir do estado atual: consulte também o [guia de desenvolvimento](../DESENVOLVIMENTO.md).
 
 **Leitura em um arquivo:** [Especificação completa](ESPECIFICACAO_COMPLETA.md).
 
