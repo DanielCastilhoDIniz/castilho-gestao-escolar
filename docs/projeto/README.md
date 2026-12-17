@@ -1,5 +1,7 @@
 # Documentação do Castilho Gestão Escolar
 
+> **Conciliação de 17/12/2026.** As sete fontes foram reunidas novamente após a revisão do vocabulário e da [fonte 04](04-areas-fluxos-e-responsabilidades.md#demandas-por-perfil). A versão 0.2 é referência histórica. Consultar o [índice atual](../README.md) e o [controle da auditoria](../auditoria-documental.md#8-controle-dos-22-achados) antes de aproveitar qualquer regra.
+
 Pacote de especificação v0.2 para evolução do projeto existente. Os registros de entregas abaixo descrevem os incrementos E1, E2 e E3; verifique os limites e evidências de cada um. Banco e novas permissões continuam planejados. As partes históricas deste pacote podem divergir do estado atual: consulte também o [guia de desenvolvimento](../DESENVOLVIMENTO.md).
 
 **Leitura em um arquivo:** [Especificação completa](ESPECIFICACAO_COMPLETA.md).

@@ -4,6 +4,8 @@ Modelo lógico proposto, independente do banco/linguagem. Não é um esquema SQL
 
 ## Identidade e escopo
 
+**Nota de conciliação de 17/12/2026.** Neste modelo histórico, Matricula reúne aluno, turma e vigência. Corresponde à enturmação no [glossário do produto](../constitution.md#2-glossário). Na [regra de numeração vigente](../decisoes-pedagogicas.md#número-de-matrícula-do-aluno), a troca de turma preserva o número institucional. Esta distinção de vocabulário não altera dados ou formatos.
+
 DAT-01 — Usar ID estável opaco para cada entidade. Nome, número da chamada e posição na lista são atributos, nunca chaves globais.
 DAT-02 — Todos os registros institucionais pertencem a uma escola. Referências entre turma, oferta, aluno/matrícula e docente precisam respeitar essa escola.
 DAT-03 — Datas acadêmicas são datas locais; instantes de auditoria são timestamps com fuso/UTC na persistência e exibição local. Não deslocar a data da aula por conversão de timestamp.
@@ -67,7 +69,7 @@ O cadastro de professor e a identidade da conta poderão estar relacionados futu
 
 ## Pessoas em mais de uma escola
 
-P: manter escopo institucional explícito em alunos/professores na primeira modelagem. Não juntar cadastros entre escolas por nome ou contato. Uma conta futura poderá ter vínculos em múltiplas escolas sem conceder acesso cruzado automático. Eventual cadastro global de pessoa exigirá decisão de migração e visibilidade própria.
+P: manter escopo institucional explícito em alunos/professores na primeira modelagem. Não juntar cadastros entre escolas por nome ou contato. Cada profissional tem uma conta e um login distintos por instituição. A conta reúne somente as funções exercidas naquela instituição. A autenticação, a administração dos vínculos e permissões e a revogação de acesso são independentes entre instituições. Ver [conta por instituição e múltiplas funções](../decisoes-pedagogicas.md#conta-por-instituição-e-múltiplas-funções).
 
 ## Resultados e médias
 

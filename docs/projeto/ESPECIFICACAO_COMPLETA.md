@@ -8,7 +8,6 @@ Gerado a partir dos sete documentos fonte em `docs/projeto/`. Não editar este a
 
 Este pacote registra requisitos, dados, fluxos, arquitetura, etapas e aceitação. O proprietário continua como único usuário autorizado; acesso real por profissional é uma etapa futura.
 
-
 ---
 
 ## Visão do produto e limites de escopo
@@ -208,6 +207,8 @@ Modelo lógico proposto, independente do banco/linguagem. Não é um esquema SQL
 
 ### Identidade e escopo
 
+**Nota de conciliação de 17/12/2026.** Neste modelo histórico, Matricula reúne aluno, turma e vigência. Corresponde à enturmação no [glossário do produto](../constitution.md#2-glossário). Na [regra de numeração vigente](../decisoes-pedagogicas.md#número-de-matrícula-do-aluno), a troca de turma preserva o número institucional. Esta distinção de vocabulário não altera dados ou formatos.
+
 DAT-01 — Usar ID estável opaco para cada entidade. Nome, número da chamada e posição na lista são atributos, nunca chaves globais.
 DAT-02 — Todos os registros institucionais pertencem a uma escola. Referências entre turma, oferta, aluno/matrícula e docente precisam respeitar essa escola.
 DAT-03 — Datas acadêmicas são datas locais; instantes de auditoria são timestamps com fuso/UTC na persistência e exibição local. Não deslocar a data da aula por conversão de timestamp.
@@ -271,7 +272,7 @@ O cadastro de professor e a identidade da conta poderão estar relacionados futu
 
 ### Pessoas em mais de uma escola
 
-P: manter escopo institucional explícito em alunos/professores na primeira modelagem. Não juntar cadastros entre escolas por nome ou contato. Uma conta futura poderá ter vínculos em múltiplas escolas sem conceder acesso cruzado automático. Eventual cadastro global de pessoa exigirá decisão de migração e visibilidade própria.
+P: manter escopo institucional explícito em alunos/professores na primeira modelagem. Não juntar cadastros entre escolas por nome ou contato. Cada profissional tem uma conta e um login distintos por instituição. A conta reúne somente as funções exercidas naquela instituição. A autenticação, a administração dos vínculos e permissões e a revogação de acesso são independentes entre instituições. Ver [conta por instituição e múltiplas funções](../decisoes-pedagogicas.md#conta-por-instituição-e-múltiplas-funções).
 
 ### Resultados e médias
 
@@ -301,7 +302,7 @@ No servidor, resultados/auditoria e fechamento/decisões devem gravar atomicamen
 
 ## Áreas, fluxos de uso e responsabilidades
 
-A estrutura abaixo é uma especificação de experiência. O acesso atual continua exclusivo do proprietário; uma seleção visual não autentica profissionais.
+O percurso e a matriz de três perfis retratam o planejamento anterior. Para o novo produto, consultar as [responsabilidades por função](../decisoes-pedagogicas.md#funções-institucionais), os trechos datados e a seção Demandas por perfil. Selecionar uma área na cópia local não autentica profissionais.
 
 ### Entrada e navegação
 
@@ -374,6 +375,8 @@ O fechamento atual de notas não é fechamento do diário. A carga de aulas cont
 
 ### Matriz funcional para a fase de usuários
 
+**Histórico v0.2.** A coluna Proprietário descreve uma hipótese anterior. Não atribuir seus poderes ao mantenedor, à direção ou ao responsável pelo produto. Ver [glossário e limites de autoridade](../constitution.md#2-glossário).
+
 Capacidades propostas; serão testadas no servidor. “Próprio” significa o vínculo institucional/docente autorizado, não apenas uma seleção da interface.
 
 | Capacidade | Proprietário | Coordenação | Professor |
@@ -388,9 +391,38 @@ Capacidades propostas; serão testadas no servidor. “Próprio” significa o v
 | Escrever parecer/intervenção | Todas | Escopo institucional autorizado | Escopo pedagógico dos próprios vínculos |
 | Fechar/reabrir notas | Todas | Própria escola, justificativa | Conferir e sinalizar |
 | Emitir/exportar relatórios | Todas | Própria escola | Escopo dos próprios vínculos |
-| Conceder acessos | Proprietário | Delegação ainda aberta | Não |
+| Administração de acessos | Proprietário ou mantenedor designa os gestores das instituições sob sua responsabilidade | Somente por delegação da direção, dentro do alcance autorizado | Pode solicitar ampliação mediante autorização superior |
 
-Direção, coordenação pedagógica e administrativa terão capacidades específicas futuramente. Não conceder a qualquer papel administrativo acesso irrestrito a pareceres sensíveis por conveniência de menu. O nível exato de visibilidade é decisão A.
+**Direção e delegações (16/12/2026).** A direção administra funcionários e permissões da própria escola. A instituição configura as delegações e mantém o histórico das concessões e revogações. A [hierarquia inicial de acessos](../decisoes-pedagogicas.md#hierarquia-de-acesso-por-função-e-setor) orienta o detalhamento das permissões por cargo e ação.
+
+A distribuição de trabalho aprovada consta abaixo. O alcance entre unidades e as exceções de acesso permanecem em CON-D1. O sigilo continua obrigatório para tarefas delegadas.
+
+#### Demandas por perfil
+
+A estrutura de [funções institucionais](../decisoes-pedagogicas.md#funções-institucionais) foi aprovada em 16/12/2026. A [matriz da portaria](../decisoes-pedagogicas.md#permissões-operacionais-da-portaria) define as permissões de circulação aprovadas. Os dez perfis, suas responsabilidades padrão e as [permissões para encaminhamentos](../decisoes-pedagogicas.md#permissões-para-encaminhamento-de-demandas) estão aprovados. O [quadro de funcionários](../decisoes-pedagogicas.md#quadro-de-funcionários-e-controle-de-circulação) inclui também as equipes de apoio, independentemente de login ou atribuições detalhadas. A aprovação de um perfil não concede por si só poderes para editar notas, administrar acessos ou consultar documentos restritos.
+
+| Perfil | O que pode consultar e assumir | Quando transferir ou pedir apoio | Limite de atuação |
+| --- | --- | --- | --- |
+| Direção | Demandas institucionais da escola que exijam decisão superior. | Delegar a execução e acompanhar o resultado. | Decidir dentro da própria alçada e preservar o sigilo de registros individuais. |
+| Vice-direção | Pendências de horário, circulação e funcionamento dos turnos atribuídos. | Encaminhar decisões institucionais à direção e assuntos de ensino à coordenação. | Representar a direção somente nas atribuições delegadas. |
+| Coordenação administrativa | Recursos, infraestrutura, organização operacional e demandas administrativas. | Encaminhar à direção decisões que excedam sua alçada. | Atuar dentro das permissões administrativas concedidas. |
+| Coordenação pedagógica | Planejamento, avaliações, notas, rendimento, intervenções e acompanhamento docente nas turmas autorizadas. | Solicitar apoio da orientação quando a adaptação ou convivência repercutir na aprendizagem. | Respeitar as regras específicas de notas, fechamento e acesso a pareceres. |
+| Orientação educacional | Atendimentos, convivência, adaptação e contatos familiares dos casos autorizados. | Acionar a coordenação para ações de aprendizagem e a direção para decisões institucionais. | Compartilhar orientações pertinentes sem abrir relatos restritos ou laudos. |
+| Coordenação disciplinar | Ocorrências e encaminhamentos disciplinares no âmbito autorizado. | Articular a mediação com a orientação e submeter à direção as decisões que excedam sua alçada. | Aplicar o regimento conforme as atribuições da escola, sem sanção automática. |
+| Psicopedagogia | Dificuldades de aprendizagem, adaptações e intervenções especializadas nos casos autorizados. | Articular estratégias de aprendizagem com a coordenação pedagógica e os professores envolvidos. | Compartilhar apenas as orientações pertinentes, preservando documentos e pareceres restritos. |
+| Secretaria | Matrículas, documentação, solicitações e registros administrativos, agendamentos e chamadas quando autorizadas. | Encaminhar decisões pedagógicas à equipe habilitada. | Agendar um atendimento sem consultar o teor de pareceres restritos. |
+| Auxiliar de secretaria | Atividades administrativas expressamente delegadas. | Consultar o responsável pela delegação em caso de dúvida. | Respeitar o alcance da delegação. |
+| Professor | Planejamento, diário, frequência, avaliações, tarefas e acompanhamento das próprias turmas e disciplinas. | Solicitar apoio e informar o resultado da ação atribuída. | Concluir sua ação não encerra os demais encaminhamentos do caso. |
+
+**[Plano Educacional Individualizado](../decisoes-pedagogicas.md#plano-educacional-individualizado-pei).** A escola identifica os responsáveis pela elaboração e pelo acompanhamento. Os professores participam da elaboração e das atualizações. A equipe registra a participação e a ciência da família. O acesso respeita função, vínculo e sigilo.
+
+**[Profissionais externos](../decisoes-pedagogicas.md#profissionais-externos-e-serviços-especializados).** A escola pode recomendar uma especialidade e acompanhar [encaminhamentos e devolutivas](../decisoes-pedagogicas.md#encaminhamentos-externos-e-devolutivas) mesmo sem conceder login externo. A família escolhe o profissional. A equipe registra as intervenções e justifica a conclusão, inclusive sem resposta. Quando autorizado, o profissional atua durante o período concedido, apenas nos alunos ou casos e nas ações permitidas. O fim do acesso preserva a autoria e a guarda institucional conforme a política de retenção.
+
+**Perfis opcionais.** A escola pode habilitar [segurança escolar e enfermaria](../decisoes-pedagogicas.md#segurança-escolar-enfermaria-e-emergências) separadamente. A segurança registra incidentes e providências. A enfermaria registra atendimentos e encaminhamentos e restringe os dados de saúde aos profissionais de saúde autorizados. A direção pode designar quem confere a entrega e a atualização cadastral, inclusive [sem enfermaria própria](../decisoes-pedagogicas.md#escolas-sem-enfermaria-própria). A atribuição exclui avaliação clínica e acesso automático aos documentos. A coordenação pode encaminhar orientações previamente fornecidas. Professores e cantina podem receber orientações específicas sem acesso à [ficha de saúde](../decisoes-pedagogicas.md#cadastro-restrito-de-saúde-do-aluno) ou aos documentos clínicos. A emergência pode envolver qualquer pessoa presente na instituição.
+
+**Regras por ação.** A [distribuição interna](../decisoes-pedagogicas.md#distribuição-de-demandas-dentro-de-um-setor) permite assumir uma demanda da caixa compartilhada ou receber atribuição do gestor ou automática. O responsável pode solicitar transferência. Quando houver confirmação, o destino autorizado aceita ou devolve com justificativa. O responsável registra a providência e o responsável ou gestor competente documenta a resolução. A [matriz aprovada](../decisoes-pedagogicas.md#permissões-para-encaminhamento-de-demandas) orienta a validação local por unidade, turno, turma ou caso. A [fila do setor](../architecture.md#modularidade-e-consultas-por-setor) exibe resumos autorizados. A última pendência resolvida ou cancelada encerra o atendimento.
+
+Quem acumula cargos usa uma [conta por instituição](../decisoes-pedagogicas.md#conta-por-instituição-e-múltiplas-funções). Cada instituição administra exclusivamente seus vínculos e permissões. O histórico identifica o profissional e a função exercida em cada ação, respeitando os limites de autoridade dessa função. A passagem de uma demanda a outro setor não libera acesso integral ao histórico. Uma solicitação urgente segue o protocolo da instituição.
 
 ### Comportamentos em erro e estados vazios
 
@@ -559,6 +591,8 @@ B01 e B02 foram implementadas em [E1 — Áreas e navegação](../entregas/e1-ar
 ## Decisões, questões abertas e rastreabilidade
 
 ### Registro de decisões arquiteturais e de produto
+
+**Contexto histórico v0.2.** C e P descrevem o estado dessa versão. Em referências externas, usar LEG-ADR e LEG-Q. Para o novo produto, a sequência do [plano](../planos/plano-inicial.md#etapas) prevalece sobre LEG-ADR-01 e LEG-ADR-02. A tecnologia permanece aberta. Consulte a [conciliação de pendências](../revisao-lacunas-pedagogicas.md#conciliação-das-questões-históricas) antes de reabrir uma pergunta.
 
 | ID | Estado | Decisão/direção | Motivo e consequência |
 |---|---|---|---|

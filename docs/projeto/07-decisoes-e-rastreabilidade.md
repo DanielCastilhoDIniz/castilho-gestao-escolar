@@ -2,6 +2,8 @@
 
 ## Registro de decisões arquiteturais e de produto
 
+**Contexto histórico v0.2.** C e P descrevem o estado dessa versão. Em referências externas, usar LEG-ADR e LEG-Q. Para o novo produto, a sequência do [plano](../planos/plano-inicial.md#etapas) prevalece sobre LEG-ADR-01 e LEG-ADR-02. A tecnologia permanece aberta. Consulte a [conciliação de pendências](../revisao-lacunas-pedagogicas.md#conciliação-das-questões-históricas) antes de reabrir uma pergunta.
+
 | ID | Estado | Decisão/direção | Motivo e consequência |
 |---|---|---|---|
 | ADR-01 | C | Evoluir o projeto existente | Preserva boletins, cálculos e fluxos; exige compatibilidade e migração em vez de descarte |
